@@ -1,0 +1,32 @@
+name: Build FastEdge Wasm
+
+on:
+  push:
+    branches: [ "main" ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Install Rust
+      run: |
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+        source "$HOME/.cargo/env"
+        rustup target add wasm32-wasip1
+
+    - name: Build Wasm Binary
+      run: |
+        source "$HOME/.cargo/env"
+        cargo build --release
+
+    - name: Upload Wasm Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: fastedge-wasm-binary
+        path: target/wasm32-wasip1/release/fastedge-github-proxy.wasm
