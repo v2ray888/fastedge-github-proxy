@@ -14,25 +14,21 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # 1. 拉取代码
     - uses: actions/checkout@v4
 
-    # 2. 安装 Rust 工具链
     - name: Install Rust
       run: |
         curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
         source "$HOME/.cargo/env"
-        rustup target add wasm32-wasip1
+        rustup target add wasm32-unknown-unknown
 
-    # 3. 明确指定目标进行编译
     - name: Build Wasm Binary
       run: |
         source "$HOME/.cargo/env"
-        cargo build --target=wasm32-wasip1 --release
+        cargo build --target=wasm32-unknown-unknown --release
 
-    # 4. 上传编译好的 Wasm 文件
     - name: Upload Wasm Artifact
       uses: actions/upload-artifact@v4
       with:
         name: fastedge-wasm-binary
-        path: target/wasm32-wasip1/release/fastedge-github-proxy.wasm
+        path: target/wasm32-unknown-unknown/release/fastedge-github-proxy.wasm
